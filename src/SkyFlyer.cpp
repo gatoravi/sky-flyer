@@ -18,6 +18,7 @@
 
 static const SkyHost *host = nullptr;
 static M5Canvas *gCanvas = nullptr;
+static M5Canvas *hostCanvas(const SkyHost &h) { return h.canvas; }  // before the macro below
 #define canvas (*gCanvas)
 #define BtnOk (*host->ok)
 #define BtnPrev (*host->prev)
@@ -1130,7 +1131,7 @@ void skyFlyerDrawPlane(M5Canvas &c, int cx, int cy, float bank, float pitch) {
 
 void skyFlyerRun(const SkyHost &h) {
   host = &h;
-  gCanvas = h.canvas;
+  gCanvas = hostCanvas(h);
   W = canvas.width(); H = canvas.height();
   Serial.begin(115200);
   Preferences prefs;
