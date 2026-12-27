@@ -20,3 +20,6 @@ struct SkyHost {
 
 // Runs the map picker and the game until the player leaves (holdBack() returns true on the picker).
 void skyFlyerRun(const SkyHost &host);
+
+// The red plane seen from behind, for a launcher icon. (cx, cy) = tail; bank in radians, pitch -1..1.
+void skyFlyerDrawPlane(M5Canvas &canvas, int cx, int cy, float bank, float pitch);

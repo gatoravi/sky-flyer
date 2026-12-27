@@ -17,7 +17,8 @@
 #include "bay_map_data.h"
 
 static const SkyHost *host = nullptr;
-#define canvas (*host->canvas)
+static M5Canvas *gCanvas = nullptr;
+#define canvas (*gCanvas)
 #define BtnOk (*host->ok)
 #define BtnPrev (*host->prev)
 #define BtnNext (*host->next)
@@ -1120,8 +1121,16 @@ static void drawPicker(int sel, Preferences &prefs) {
   canvas.pushSprite(0, 0);
 }
 
+void skyFlyerDrawPlane(M5Canvas &c, int cx, int cy, float bank, float pitch) {
+  M5Canvas *old = gCanvas;
+  gCanvas = &c;
+  drawPlane(cx, cy, bank, pitch, false, false);
+  gCanvas = old;
+}
+
 void skyFlyerRun(const SkyHost &h) {
   host = &h;
+  gCanvas = h.canvas;
   W = canvas.width(); H = canvas.height();
   Serial.begin(115200);
   Preferences prefs;
